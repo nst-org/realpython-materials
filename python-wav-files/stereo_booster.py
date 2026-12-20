@@ -1,3 +1,4 @@
+import sys
 from argparse import ArgumentParser
 
 from waveio import WAVReader, WAVWriter
@@ -5,17 +6,15 @@ from waveio import WAVReader, WAVWriter
 
 def main():
     args = parse_args()
-    with (
-        WAVReader(args.input_path) as source,
-        WAVWriter(source.metadata, args.output_path) as target,
-    ):
-        if source.stereo:
+    with WAVReader(args.input_path) as source:
+        if not source.stereo:
+            sys.exit("Only stereo WAV files are supported")
+        with WAVWriter(source.metadata, args.output_path) as target:
             for channels_chunk in source.channels_lazy():
                 mid, side = convert_to_ms(*channels_chunk)
                 left, right = convert_to_lr(mid, side * args.strength)
                 target.append_channels(left, right)
-        else:
-            print("Only stereo WAV files are supported")
+
 
 
 def convert_to_ms(left, right):
