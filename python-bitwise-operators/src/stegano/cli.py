@@ -22,7 +22,7 @@ def parse_args() -> CommandLineArguments:
     """Parse command line arguments."""
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("bitmap", type=path_factory)
+    parser.add_argument("bitmap", type=bitmap_factory)
 
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--encode", "-e", metavar="file", type=path_factory)
@@ -47,5 +47,22 @@ def path_factory(argument: str) -> pathlib.Path:
 
     if not path.is_file():
         raise argparse.ArgumentTypeError("must be a file")
+
+    return path
+
+
+def bitmap_factory(argument: str) -> pathlib.Path:
+    """Convert the argument to a path and check for a bitmap header."""
+
+    path = path_factory(argument)
+
+    try:
+        with path.open("rb") as bitmap_file:
+            header = bitmap_file.read(50)
+    except OSError as error:
+        raise argparse.ArgumentTypeError(str(error)) from error
+
+    if len(header) < 50 or header[:2] != b"BM":
+        raise argparse.ArgumentTypeError("not a valid bitmap file")
 
     return path
