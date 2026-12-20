@@ -45,7 +45,10 @@ def random_dict(size):
 
 
 def random_set(size):
-    return set(random_list(size))
+    items = set()
+    while len(items) < size:
+        items.add(random_list(1)[0])
+    return items
 
 
 def random_list(size, shortest=3, longest=15):
