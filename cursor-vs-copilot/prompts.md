@@ -64,6 +64,16 @@ Create a plan to add support for archiving notes.
 
 Use this prompt in **Ask** mode after deliberately replacing the parameterized search query with an interpolated SQL query. It asks the editor to inspect the database layer for correctness, SQL safety, and code quality without changing the implementation.
 
+For example, a parameterized query passes the search text separately from the SQL, while an interpolated query pastes it straight into the SQL string:
+
+```python
+# Parameterized (safe)
+conn.execute("SELECT title FROM notes WHERE title LIKE ?", (f"%{term}%",))
+
+# Interpolated (unsafe)
+conn.execute(f"SELECT title FROM notes WHERE title LIKE '%{term}%'")
+```
+
 ```text
 Review the database layer for correctness, SQL safety,
 and general code quality.
