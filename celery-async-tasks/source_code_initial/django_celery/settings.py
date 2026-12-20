@@ -125,5 +125,5 @@ STATIC_URL = "static/"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# Email placeholder setting
+# During development, print emails to the terminal instead of sending them.
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
