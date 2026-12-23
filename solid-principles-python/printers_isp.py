@@ -61,7 +61,7 @@ class OldPrinter(Printer):
         print(f"Printing {document} in black and white...")
 
 
-class NewPrinter(Printer, Fax, Scanner):
+class ModernPrinter(Printer, Fax, Scanner):
     def print(self, document):
         print(f"Printing {document} in color...")
 
