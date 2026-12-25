@@ -5,10 +5,13 @@ DEAD = "‧"
 
 
 class LifeGrid:
+    """Manage and evolve a Conway's Game of Life grid for a given pattern."""
+
     def __init__(self, pattern):
         self.pattern = pattern
 
     def evolve(self):
+        """Advance the grid by one generation using Conway's rules."""
         neighbors = (
             (-1, -1),  # Above left
             (-1, 0),  # Above
